@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #f8faf8;
+    color: #202923;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom subtle light scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f8faf8;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5dfd8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b7c6bc;
+}
+
+@layer components {
+  .lp-card {
+    @apply bg-white border border-[#E8EEE9] rounded-[16px] shadow-subtle transition-all duration-150;
+  }
+  .lp-card-hover {
+    @apply lp-card hover:shadow-card hover:border-[#D5E2D8];
+  }
+  .lp-input {
+    @apply w-full bg-white border border-[#E8EEE9] rounded-[12px] px-3.5 py-2.5 text-sm text-[#202923] placeholder:text-[#77827B]/70 focus:outline-none focus:ring-2 focus:ring-[#25866B]/20 focus:border-[#25866B] transition-all;
+  }
+  .lp-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#25866B] hover:bg-[#1E6E58] text-white font-medium text-sm px-4 py-2.5 rounded-[12px] transition-all shadow-subtle disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .lp-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#EFF8F2] hover:bg-[#DFF3E9] text-[#25866B] font-medium text-sm px-4 py-2.5 rounded-[12px] transition-all disabled:opacity-50;
+  }
+  .lp-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F1F7F2] text-[#202923] border border-[#E8EEE9] font-medium text-sm px-4 py-2.5 rounded-[12px] transition-all disabled:opacity-50;
+  }
+  .lp-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
